@@ -1,0 +1,18 @@
+{
+  "name": "spec-tdd-agent",
+  "version": "1.0.0",
+  "description": "Spec-driven TDD agent. Define a spec → AI generates code + tests → runs tests → fixes failures → opens a PR. Supports Python, JavaScript, TypeScript, Go, Rust, Java.",
+  "category": "development",
+  "tags": ["tdd", "testing", "code-generation", "spec", "pr-automation"],
+  "homepage": "https://github.com/your-org/spec-tdd-agent",
+  "license": "MIT",
+  "requirements": {
+    "python": ">=3.11",
+    "packages": ["anthropic", "openai", "google-generativeai", "mcp", "pydantic", "click", "pyyaml", "PyGithub"]
+  },
+  "setup": [
+    "pip install -r requirements.txt",
+    "cp .env.example .env  # add your API key",
+    "python agent.py check-config"
+  ]
+}

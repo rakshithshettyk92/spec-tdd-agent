@@ -1,0 +1,49 @@
+name: string-utils
+title: String Utility Functions
+language: typescript
+
+description: >
+  Implement a collection of string utility functions for common text
+  manipulation tasks. Functions must be pure (no side effects) and
+  exported as named exports from a single module.
+
+requirements:
+  - description: "truncate(text, maxLength) truncates string to maxLength chars, appending '...' if truncated"
+    priority: must
+  - description: "capitalize(text) returns string with first letter uppercased, rest lowercased"
+    priority: must
+  - description: "countWords(text) returns number of whitespace-separated words in a string"
+    priority: must
+  - description: "isPalindrome(text) returns true if text reads same forwards and backwards (case-insensitive)"
+    priority: must
+  - description: "All functions handle empty string input without throwing"
+    priority: must
+
+constraints:
+  - "TypeScript strict mode must be enabled"
+  - "No external dependencies — only TypeScript built-ins"
+  - "Each function must have an explicit return type annotation"
+  - "Tests must use Jest with @types/jest"
+
+test_scenarios:
+  - name: test_truncate_long_string
+    input: "truncate('hello world', 5)"
+    expected: "hello..."
+  - name: test_truncate_short_string
+    input: "truncate('hi', 10)"
+    expected: "hi"
+  - name: test_capitalize_mixed_case
+    input: "capitalize('hELLO')"
+    expected: "Hello"
+  - name: test_count_words_normal
+    input: "countWords('hello world foo')"
+    expected: "3"
+  - name: test_is_palindrome_true
+    input: "isPalindrome('racecar')"
+    expected: "true"
+  - name: test_is_palindrome_case_insensitive
+    input: "isPalindrome('Racecar')"
+    expected: "true"
+  - name: test_empty_string_does_not_throw
+    input: "truncate('', 5)"
+    expected: ""

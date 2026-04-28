@@ -1,0 +1,40 @@
+{
+  "name": "spec-tdd-agent",
+  "version": "1.0.0",
+  "description": "Spec-driven TDD agent: generate, test, fix, PR from a spec file",
+  "author": "spec-tdd-agent",
+  "mcp": {
+    "command": "python",
+    "args": ["mcp_server.py"],
+    "transport": "stdio"
+  },
+  "skills": [
+    {
+      "name": "spec-tdd-rules",
+      "description": "6 coding rules: Clarify Before You Code, Minimum Code Always, Precise Edits Only, Tests Lead Code Follows, Seek the Boundaries, Spec Is the Only Truth",
+      "path": "CLAUDE.md"
+    }
+  ],
+  "tools": [
+    {
+      "name": "run_spec",
+      "description": "Run a spec through the full TDD pipeline"
+    },
+    {
+      "name": "list_specs",
+      "description": "List all spec files in the project"
+    },
+    {
+      "name": "remember",
+      "description": "Save a correction, pattern, or context to memory"
+    },
+    {
+      "name": "show_memory",
+      "description": "Show all memory entries for this project"
+    },
+    {
+      "name": "init_project",
+      "description": "Create .spec-tdd/ directory structure in a project"
+    }
+  ]
+}

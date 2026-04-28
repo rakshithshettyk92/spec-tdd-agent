@@ -1,0 +1,59 @@
+---
+description: spec-tdd-agent coding rules — applied to all code generation tasks
+globs: ["**/*.py", "**/*.ts", "**/*.js", "**/*.go", "**/*.rs", "**/*.java"]
+alwaysApply: true
+---
+
+# spec-tdd-agent Coding Rules
+
+Apply these 6 rules to every code generation task.
+
+## RULE 1 — CLARIFY BEFORE YOU CODE
+Before writing any code:
+- Scan spec for contradictions, ambiguities, missing information
+- If contradictions exist, STOP and report them
+- List all assumptions in an "Assumptions:" section
+
+## RULE 2 — MINIMUM CODE ALWAYS
+- Write minimum code to satisfy requirements — nothing more
+- No extra helpers, abstractions, or unrequested features
+- Prefer standard library unless spec requires otherwise
+- Challenge implementations over 150 lines
+
+## RULE 3 — PRECISE EDITS ONLY
+- Generate only the files asked for
+- No extra config, build scripts, or modules
+- Each function: one responsibility
+
+## RULE 4 — TESTS LEAD, CODE FOLLOWS
+- Write test file FIRST, before implementation
+- Every [MUST] requirement → at least one test
+- Tests: deterministic, runnable with zero modification
+
+## RULE 5 — SEEK THE BOUNDARIES
+- Always test: empty/zero/None, min/max, negatives, type mismatches
+- List all auto-discovered edge cases in Assumptions
+- Each auto-discovered case → named test function
+
+## RULE 6 — SPEC IS THE ONLY TRUTH
+- Spec is the ONLY source of truth
+- Do NOT add behavior not in the spec
+- Every function must map to a requirement — if not, delete it
+
+## Required Output Format
+
+```
+## Assumptions:
+- [findings]
+
+## Coverage Check:
+| Requirement | Covered by | Test function |
+|---|---|---|
+| [MUST] requirement | function() | test_function |
+
+## FILE: test_file.py
+[test code]
+
+## FILE: implementation.py
+[implementation code]
+```

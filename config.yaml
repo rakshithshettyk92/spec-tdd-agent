@@ -1,0 +1,70 @@
+# config.yaml — Spec-Driven TDD Agent configuration
+# Copy and edit this file. Secrets go in .env (or as env vars), not here.
+
+# LLM provider and model configuration
+llm:
+  # Supported providers:
+  #
+  #   anthropic   — Anthropic API. Requires ANTHROPIC_API_KEY in .env.
+  #                 Best quality. ~$0.05 per spec run on Sonnet.
+  #
+  #   claude-code — Uses your locally installed Claude Code CLI (claude command).
+  #                 NO API KEY NEEDED. Uses your Claude Pro / Max / Team plan.
+  #                 Requirements: npm install -g @anthropic-ai/claude-code && claude login
+  #                 model field is optional — leave as "claude-code" to use plan default.
+  #                 Best option if you already have Claude Code in your IDE.
+  #
+  #   openai      — OpenAI API or any OpenAI-compatible endpoint.
+  #                 Requires OPENAI_API_KEY, unless using a local base_url (see below).
+  #
+  #   gemini      — Google Gemini API. Requires GEMINI_API_KEY.
+  #
+  provider: "claude-code"
+  model: "claude-code"
+  # model: "claude-sonnet-4-6"   # optional: pin a specific model when using claude-code
+
+  # Optional: override the API endpoint (only applies to openai provider)
+  # Leave empty ("") to use the provider's default endpoint.
+  #
+  # Examples — no API key required for local endpoints:
+  #   Ollama (local):    http://localhost:11434/v1   model: deepseek-coder:6.7b
+  #   LM Studio (local): http://localhost:1234/v1    model: local-model
+  #
+  # Examples — API key required:
+  #   Groq (free tier):  https://api.groq.com/openai/v1  model: llama-3.1-8b-instant
+  #   Together AI:       https://api.together.xyz/v1      model: mistralai/Mixtral-8x7B
+  #
+  base_url: ""
+
+# Max fix iterations before giving up (1-5 recommended)
+max_iterations: 3
+
+# Max seconds per test run before timeout
+timeout_seconds: 60
+
+# Where generated files are written (relative to where you run agent.py)
+output_dir: "./generated"
+
+# Set to true to print full LLM responses and raw test output
+verbose: false
+
+# GitHub configuration for PR creation
+github:
+  # Target repository in "owner/repo" format
+  repo: "owner/repository-name"
+
+  # Branch to open PRs against
+  base_branch: "main"
+
+  # PR creation method:
+  #   gh_cli      — Uses the `gh` CLI tool. Requires `gh auth login`. Needs local git repo.
+  #   api_token   — Uses PyGithub REST API. Requires GITHUB_TOKEN env var. Works in CI/CD.
+  pr_method: "gh_cli"
+
+  # Labels added to created PRs
+  labels:
+    - "tdd-agent"
+    - "auto-generated"
+
+  # GitHub token — set via GITHUB_TOKEN env var instead of here (keep secrets out of config)
+  # token: "ghp_your_token_here"
